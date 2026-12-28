@@ -6,26 +6,24 @@
     <title>Kushal G Hotteppanavar | Filmmaker & Storyteller</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Anton (3D Display), Oswald (Headings), Space Mono (Metadata), Inter (Body) -->
+    <!-- Google Fonts: Oswald (Display), Inter (Body) & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        display: ['Anton', 'sans-serif'],
-                        heading: ['Oswald', 'sans-serif'],
-                        mono: ['"Space Mono"', 'monospace'],
+                        display: ['Oswald', 'sans-serif'],
                         sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
-                        cream: '#f5f0e6',
-                        charcoal: '#141312',
-                        amberleak: '#d97724',
-                        crimsonleak: '#8f242c',
+                        cream: '#F5EFE6',
+                        filmamber: '#D97706',
+                        filmcrimson: '#5B1A1F',
                     }
                 }
             }
@@ -33,321 +31,192 @@
     </script>
 
     <style>
-        :root {
-            --bg-charcoal: #141312;
-            --cream: #f5f0e6;
-            --amber-leak: rgba(217, 119, 36, 0.36);
-            --crimson-leak: rgba(155, 36, 48, 0.38);
-        }
-
         body {
-            background-color: var(--bg-charcoal);
-            color: var(--cream);
+            background-color: #141110;
+            color: #EAE3D9;
             overflow-x: hidden;
         }
-
-        /* Subtle analog 35mm film grain overlay */
-        .film-grain {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 50;
-            opacity: 0.05;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        /* Warm darkroom charcoal, amber & crimson light-leak backdrop */
+        .bg-cinema {
+            background-image:
+                radial-gradient(circle at 12% 35%, rgba(217, 119, 6, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 88% 22%, rgba(127, 29, 29, 0.34) 0%, transparent 48%),
+                radial-gradient(circle at 50% 90%, rgba(180, 83, 9, 0.14) 0%, transparent 50%),
+                linear-gradient(180deg, #171311 0%, #120F0E 100%);
         }
-
-        /* Warm amber and crimson cinematic light leaks */
-        .light-leak-amber {
-            background: radial-gradient(circle at 4% 85%, rgba(224, 122, 34, 0.38) 0%, rgba(168, 72, 20, 0.14) 34%, transparent 64%);
+        /* Subtle 35mm film grain overlay */
+        .bg-grain {
+            background-image: radial-gradient(rgba(245, 239, 230, 0.045) 1px, transparent 0);
+            background-size: 3px 3px;
+            opacity: 0.55;
         }
-
-        .light-leak-crimson {
-            background: radial-gradient(circle at 96% 12%, rgba(160, 38, 46, 0.42) 0%, rgba(108, 22, 30, 0.15) 35%, transparent 64%);
-        }
-
-        /* 3D offset vintage film display heading */
-        .hero-3d-title {
-            color: #141312;
-            -webkit-text-stroke: 1.5px #f5f0e6;
-            text-shadow:
-                1px 1px 0 #f5f0e6,
-                2px 2px 0 #f5f0e6,
-                3px 3px 0 #f5f0e6,
-                4px 4px 0 #f5f0e6,
-                5px 5px 0 #f5f0e6,
-                6px 6px 0 #f5f0e6;
-            letter-spacing: 0.04em;
-        }
-
-        @media (max-width: 640px) {
-            .hero-3d-title {
-                -webkit-text-stroke: 1.2px #f5f0e6;
-                text-shadow:
-                    1px 1px 0 #f5f0e6,
-                    2px 2px 0 #f5f0e6,
-                    3px 3px 0 #f5f0e6,
-                    4px 4px 0 #f5f0e6;
-            }
-        }
-
-        /* Cream rectangular vintage button */
-        .btn-cream {
-            background-color: #f5f0e6;
-            color: #141312;
-            letter-spacing: 0.16em;
-            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-        }
-        .btn-cream:hover {
-            background-color: #ffffff;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px -8px rgba(245, 240, 230, 0.35);
-        }
-
         /* Perforated 35mm filmstrip frame for the hero portrait */
-        .filmstrip-portrait-wrap {
-            transform: rotate(3deg);
-            transition: transform 0.4s ease;
-        }
-        .filmstrip-portrait-wrap:hover {
-            transform: rotate(0deg);
-        }
-
         .filmstrip-frame {
+            background-color: #F5EFE6;
+            padding: 14px 36px;
             position: relative;
-            background-color: #f5f0e6;
-            padding: 1.25rem 2.1rem;
-            box-shadow: -16px 20px 45px rgba(0, 0, 0, 0.72);
+            box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.85);
+            transform: rotate(2.5deg);
+            transition: transform 0.35s ease;
         }
-
-        /* Left & right sprocket holes */
-        .filmstrip-frame::before,
-        .filmstrip-frame::after {
-            content: '';
+        .filmstrip-frame:hover {
+            transform: rotate(0deg) scale(1.01);
+        }
+        .filmstrip-sprockets-left,
+        .filmstrip-sprockets-right {
             position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 1rem;
+            top: 12px;
+            bottom: 12px;
+            width: 14px;
             background-image: repeating-linear-gradient(
                 to bottom,
-                transparent 0px,
-                transparent 10px,
-                #141312 10px,
-                #141312 28px,
-                transparent 28px,
-                transparent 40px
+                #161210 0px,
+                #161210 18px,
+                transparent 18px,
+                transparent 32px
             );
         }
-        .filmstrip-frame::before { left: 0.55rem; }
-        .filmstrip-frame::after { right: 0.55rem; }
+        .filmstrip-sprockets-left { left: 11px; }
+        .filmstrip-sprockets-right { right: 11px; }
 
-        /* Drifting decorative background filmstrip */
-        .bg-filmstrip {
-            background-color: rgba(245, 240, 230, 0.04);
-            border-left: 1px solid rgba(245, 240, 230, 0.12);
-            border-right: 1px solid rgba(245, 240, 230, 0.12);
+        .card-vintage {
+            background: rgba(24, 20, 18, 0.88);
+            border: 1px solid rgba(245, 239, 230, 0.14);
+            transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
         }
-        .bg-filmstrip::before,
-        .bg-filmstrip::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 0.75rem;
-            background-image: repeating-linear-gradient(
-                to bottom,
-                transparent 0px,
-                transparent 12px,
-                rgba(245, 240, 230, 0.12) 12px,
-                rgba(245, 240, 230, 0.12) 26px,
-                transparent 26px,
-                transparent 40px
-            );
-        }
-        .bg-filmstrip::before { left: 0.35rem; }
-        .bg-filmstrip::after { right: 0.35rem; }
-
-        @keyframes driftVertical {
-            0% { transform: rotate(-16deg) translateY(0px); }
-            50% { transform: rotate(-16deg) translateY(-28px); }
-            100% { transform: rotate(-16deg) translateY(0px); }
-        }
-        .animate-drift {
-            animation: driftVertical 14s ease-in-out infinite;
-        }
-
-        /* Editorial dark film cards */
-        .film-card {
-            background-color: #1b1918;
-            border: 1px solid rgba(245, 240, 230, 0.14);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-        .film-card:hover {
-            border-color: #f5f0e6;
-            transform: translateY(-4px);
-            box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.85);
-        }
-        .film-card .poster-img {
-            filter: grayscale(85%) sepia(18%) contrast(1.06);
-            transition: filter 0.35s ease, transform 0.45s ease;
-        }
-        .film-card:hover .poster-img {
-            filter: grayscale(0%) sepia(0%) contrast(1.02);
-            transform: scale(1.04);
-        }
-
-        /* Filter tabs */
-        .filter-btn {
-            border: 1px solid rgba(245, 240, 230, 0.25);
-            color: rgba(245, 240, 230, 0.8);
-            letter-spacing: 0.14em;
-            transition: all 0.2s ease;
-        }
-        .filter-btn:hover {
-            border-color: #f5f0e6;
-            color: #f5f0e6;
+        .card-vintage:hover {
+            border-color: rgba(245, 158, 11, 0.55);
+            box-shadow: 0 18px 36px -14px rgba(217, 119, 6, 0.24);
+            transform: translateY(-3px);
         }
         .filter-btn.active {
-            background-color: #f5f0e6;
-            color: #141312;
-            border-color: #f5f0e6;
-        }
-
-        /* Vintage ticket-stub / studio slate card */
-        .ticket-stub {
-            background: linear-gradient(135deg, #1d1b19 0%, #141312 100%);
-            border: 1px solid rgba(245, 240, 230, 0.28);
-            position: relative;
+            background-color: #F5EFE6;
+            color: #141110;
+            border-color: #F5EFE6;
         }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-cream selection:text-charcoal">
+<body class="font-sans antialiased selection:bg-amber-500/30 selection:text-amber-100">
 
-    <!-- Analog Film Grain -->
-    <div class="film-grain"></div>
-
-    <!-- Ambient Light Leaks -->
-    <div class="fixed inset-0 light-leak-amber pointer-events-none z-0"></div>
-    <div class="fixed inset-0 light-leak-crimson pointer-events-none z-0"></div>
-
-    <!-- Decorative Drifting Background Filmstrip -->
-    <div class="hidden xl:block fixed -top-20 -right-12 w-36 h-[130vh] bg-filmstrip animate-drift pointer-events-none z-0 opacity-60"></div>
+    <!-- Background Layers -->
+    <div class="fixed inset-0 bg-cinema pointer-events-none -z-20"></div>
+    <div class="fixed inset-0 bg-grain pointer-events-none -z-10"></div>
 
     <!-- Navbar -->
-    <header class="sticky top-0 z-40 w-full border-b border-cream/10 bg-[#141312]/85 backdrop-blur-md">
+    <header class="sticky top-0 z-40 w-full border-b border-[#F5EFE6]/10 bg-[#141110]/85 backdrop-blur-md">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <a href="#about" class="font-heading text-xl font-bold tracking-[0.14em] text-cream hover:text-white transition-colors uppercase">
-                Kushal G H<span class="text-amberleak">.</span>
+            <a href="#about" class="font-display text-2xl font-bold tracking-wider uppercase text-[#F5EFE6] hover:text-amber-400 transition-colors">
+                Kushal G H<span class="text-amber-500">.</span>
             </a>
 
-            <nav class="hidden md:flex items-center gap-7 font-mono text-xs uppercase tracking-[0.16em] text-cream/75">
-                <a href="#about" class="hover:text-cream transition-colors">About</a>
-                <a href="#works" class="hover:text-cream transition-colors">Works</a>
-                <a href="#contact" class="hover:text-cream transition-colors">Contact</a>
-                <a href="https://sites.google.com/view/film-projects/home" target="_blank" rel="noopener noreferrer" class="hover:text-amberleak transition-colors">Archive</a>
+            <nav class="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-[0.2em] text-[#EAE3D9]/70">
+                <a href="#about" class="hover:text-[#F5EFE6] transition-colors">About</a>
+                <a href="#works" class="hover:text-[#F5EFE6] transition-colors">Works</a>
+                <a href="#contact" class="hover:text-[#F5EFE6] transition-colors">Contact</a>
+                <a href="https://sites.google.com/view/film-projects/home" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">Archive</a>
             </nav>
 
-            <a href="#works" class="hidden sm:inline-flex items-center justify-center px-5 py-2 font-heading text-xs uppercase btn-cream">
+            <a href="#works" class="hidden sm:inline-flex items-center justify-center px-5 py-2 text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#141110] bg-[#F5EFE6] hover:bg-amber-400 transition-colors">
                 Watch Films
             </a>
         </div>
     </header>
 
-    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+    <main class="max-w-6xl mx-auto px-4 sm:px-6">
 
         <!-- Hero Section -->
-        <section id="about" class="pt-14 sm:pt-20 pb-16 sm:pb-24">
+        <section id="about" class="pt-14 sm:pt-20 pb-20 sm:pb-28">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
                 <div class="lg:col-span-7">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 border border-amberleak/45 bg-amberleak/10 text-cream font-mono text-[11px] uppercase tracking-[0.16em] mb-6">
+                    <div class="inline-flex items-center gap-3 text-xs font-mono uppercase tracking-[0.22em] text-amber-400 mb-5">
+                        <span class="w-8 h-[1px] bg-amber-500"></span>
                         Director • Screenwriter • Editor • Actor
                     </div>
 
-                    <h1 class="font-display text-5xl sm:text-6xl md:text-7xl uppercase leading-[1.02] hero-3d-title mb-5">
+                    <h1 class="font-display text-5xl sm:text-7xl font-bold uppercase tracking-tight text-[#F5EFE6] leading-[1.02] mb-3" style="text-shadow: 3px 3px 0 rgba(217, 119, 6, 0.28);">
                         Kushal G Hotteppanavar
                     </h1>
 
-                    <p class="font-heading text-xl sm:text-2xl uppercase tracking-[0.18em] text-amberleak mb-6">
-                        Filmmaker &amp; Visual Storyteller
+                    <p class="font-display text-xl sm:text-2xl uppercase tracking-[0.18em] text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-[#F5EFE6] to-amber-500 mb-6">
+                        Filmmaker & Visual Storyteller
                     </p>
 
-                    <p class="text-base sm:text-lg text-cream/80 leading-relaxed mb-8 max-w-2xl">
+                    <p class="text-base sm:text-lg text-[#EAE3D9]/75 leading-relaxed mb-9 max-w-2xl">
                         Hi, I'm Kushal — a passionate filmmaker and storyteller who loves bringing ideas to life through visuals. I work as a director, actor, cinematographer, screenwriter, and editor, creating short films and reels that blend emotion, creativity, and strong visual storytelling. I enjoy exploring different themes from intense drama to experimental concepts and believe every frame should tell a part of the story.
                     </p>
 
                     <div class="flex flex-wrap items-center gap-4">
-                        <a href="#works" class="btn-cream inline-flex items-center gap-2 px-6 py-3 font-heading text-sm uppercase font-semibold">
+                        <a href="#works" class="inline-flex items-center gap-2 px-6 py-3 bg-[#F5EFE6] text-[#141110] font-mono text-xs font-semibold uppercase tracking-[0.16em] hover:bg-amber-400 transition-colors">
                             Explore Works
                         </a>
-                        <a href="https://www.instagram.com/kushal_kgh?fqnt=MWJ3d3A4cHltMjZrNQ==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 border border-cream/50 text-cream font-heading text-sm uppercase tracking-[0.16em] hover:bg-cream hover:text-charcoal transition-colors">
+                        <a href="https://www.instagram.com/kushal_kgh?fqnt=MWJ3d3A4cHltMjZrNQ==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 border border-[#F5EFE6]/30 bg-white/5 text-[#F5EFE6] font-mono text-xs uppercase tracking-[0.16em] hover:border-amber-400 hover:text-amber-300 transition-colors">
                             Instagram
                         </a>
-                        <a href="https://www.instagram.com/kushonfilm.wav?hvrq=eWNiaWowMWpkNWFi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 border border-cream/50 text-cream font-heading text-sm uppercase tracking-[0.16em] hover:bg-cream hover:text-charcoal transition-colors">
+                        <a href="https://www.instagram.com/kushonfilm.wav?hvrq=eWNiaWowMWpkNWFi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 border border-[#F5EFE6]/30 bg-white/5 text-[#F5EFE6] font-mono text-xs uppercase tracking-[0.16em] hover:border-amber-400 hover:text-amber-300 transition-colors">
                             Kush On Film
                         </a>
                     </div>
                 </div>
 
-                <!-- Side Portrait inside angled 35mm perforated filmstrip -->
-                <div class="lg:col-span-5">
-                    <div class="mx-auto max-w-sm lg:max-w-none filmstrip-portrait-wrap">
-                        <figure class="filmstrip-frame">
-                            <div class="aspect-[4/5] w-full bg-[#181615] border-2 border-[#141312] overflow-hidden flex items-center justify-center">
+                <!-- Side Portrait inside Tilted 35mm Filmstrip Frame -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative max-w-sm w-full">
+                        <div class="filmstrip-frame">
+                            <div class="filmstrip-sprockets-left"></div>
+                            <div class="filmstrip-sprockets-right"></div>
+                            <div class="aspect-[4/5] w-full bg-[#181412] overflow-hidden flex items-center justify-center border border-[#141110]/20">
                                 <img
                                     src="KGH_profile.jpg"
                                     alt="Kushal G Hotteppanavar portrait"
                                     class="h-full w-full object-cover object-top"
                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                                 />
-                                <div class="hidden flex-col items-center justify-center p-6 text-center bg-[#1b1918] w-full h-full">
-                                    <span class="font-mono text-xs uppercase tracking-[0.2em] text-amberleak mb-2">Intro Photo</span>
-                                    <span class="text-sm text-cream/75">Add <code class="text-cream bg-charcoal px-1.5 py-0.5 border border-cream/20">KGH_profile.jpg</code> next to this HTML file.</span>
+                                <div class="hidden flex-col items-center justify-center p-6 text-center">
+                                    <span class="font-mono text-xs uppercase tracking-widest text-amber-400 mb-2">Intro Photo</span>
+                                    <span class="text-sm text-[#EAE3D9]/70">Add <code class="text-[#F5EFE6]">KGH_profile.jpg</code> next to this HTML file.</span>
                                 </div>
                             </div>
-                        </figure>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Works Section -->
-        <section id="works" class="py-16 sm:py-20 border-t border-cream/15">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+        <section id="works" class="py-16 sm:py-20 border-t border-[#F5EFE6]/15">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
                 <div>
-                    <p class="font-mono text-xs uppercase tracking-[0.26em] text-amberleak mb-2">Filmography</p>
-                    <h2 class="font-display text-4xl sm:text-5xl text-cream uppercase tracking-wide">Selected Works</h2>
+                    <p class="text-xs font-mono uppercase tracking-[0.25em] text-amber-500 mb-2">Filmography</p>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wide text-[#F5EFE6]">Selected Works</h2>
                 </div>
 
-                <!-- Category Filter Tabs -->
+                <!-- Sharp Rectangular Category Filter Tabs -->
                 <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter works">
-                    <button class="filter-btn active px-4 py-2 font-mono text-xs uppercase cursor-pointer" data-filter="all">All</button>
-                    <button class="filter-btn px-4 py-2 font-mono text-xs uppercase cursor-pointer" data-filter="short-films">Short Films</button>
-                    <button class="filter-btn px-4 py-2 font-mono text-xs uppercase cursor-pointer" data-filter="insta-films">Insta Films</button>
-                    <button class="filter-btn px-4 py-2 font-mono text-xs uppercase cursor-pointer" data-filter="reels">Reels &amp; Edits</button>
+                    <button class="filter-btn active px-4 py-2 text-xs font-mono uppercase tracking-[0.15em] border border-[#F5EFE6]/25 text-[#EAE3D9]/80 hover:border-amber-400 transition-colors" data-filter="all">All</button>
+                    <button class="filter-btn px-4 py-2 text-xs font-mono uppercase tracking-[0.15em] border border-[#F5EFE6]/25 text-[#EAE3D9]/80 hover:border-amber-400 transition-colors" data-filter="short-films">Short Films</button>
+                    <button class="filter-btn px-4 py-2 text-xs font-mono uppercase tracking-[0.15em] border border-[#F5EFE6]/25 text-[#EAE3D9]/80 hover:border-amber-400 transition-colors" data-filter="insta-films">Insta Films</button>
+                    <button class="filter-btn px-4 py-2 text-xs font-mono uppercase tracking-[0.15em] border border-[#F5EFE6]/25 text-[#EAE3D9]/80 hover:border-amber-400 transition-colors" data-filter="reels">Reels & Edits</button>
                 </div>
             </div>
 
             <!-- Grid rendered via JS -->
-            <div id="works-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div id="works-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
         </section>
 
-        <!-- Contact Section (Vintage Ticket-Stub / Studio Slate) -->
-        <section id="contact" class="py-16 sm:py-24 border-t border-cream/15">
-            <div class="ticket-stub p-8 sm:p-12 text-center max-w-3xl mx-auto shadow-2xl">
-                <div class="flex items-center justify-center gap-3 font-mono text-[11px] uppercase tracking-[0.26em] text-amberleak mb-3">
-                    <span>Slate 01</span>
-                    <span>•</span>
-                    <span>Collaborate</span>
-                </div>
-                <h2 class="font-display text-4xl sm:text-5xl text-cream uppercase tracking-wide mb-4">Let's tell a story.</h2>
-                <p class="text-sm sm:text-base text-cream/75 mb-8 max-w-xl mx-auto leading-relaxed">
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 sm:py-24 border-t border-[#F5EFE6]/15">
+            <div class="border border-[#F5EFE6]/20 bg-[#181412]/90 p-8 sm:p-14 text-center max-w-3xl mx-auto">
+                <p class="text-xs font-mono uppercase tracking-[0.25em] text-amber-500 mb-3">Collaborate</p>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wide text-[#F5EFE6] mb-4">Let's Tell a Story.</h2>
+                <p class="text-sm sm:text-base text-[#EAE3D9]/75 mb-8 max-w-xl mx-auto">
                     Available for direction, screenplay, acting and video editing collaborations.
                 </p>
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 border-t border-dashed border-cream/25 pt-8">
-                    <a href="mailto:kushalhotteppanavar@gmail.com" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 btn-cream font-heading text-sm uppercase font-semibold">
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="mailto:kushonfilm@gmail.com" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#F5EFE6] text-[#141110] font-mono text-xs font-semibold uppercase tracking-[0.15em] hover:bg-amber-400 transition-colors">
                         kushonfilm@gmail.com
                     </a>
-                    <a href="https://www.youtube.com/@kushonfilmwav" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-cream/50 text-cream font-heading text-sm uppercase tracking-[0.14em] hover:bg-cream hover:text-charcoal transition-colors">
-                        Kush On Film Youtube Channel
+                    <a href="https://www.youtube.com/@kushonfilmwav" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-[#F5EFE6]/30 bg-white/5 text-[#F5EFE6] font-mono text-xs uppercase tracking-[0.15em] hover:border-amber-400 hover:text-amber-300 transition-colors">
+                        Kush On Film YouTube Channel
                     </a>
                 </div>
             </div>
@@ -356,27 +225,29 @@
     </main>
 
     <!-- Footer -->
-    <footer class="relative z-10 border-t border-cream/15 bg-[#0f0e0d] py-8">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs tracking-[0.1em] text-cream/60">
+    <footer class="border-t border-[#F5EFE6]/10 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono uppercase tracking-wider text-[#EAE3D9]/50">
             <p>© Kushal G Hotteppanavar • Kush On Film</p>
-            <a href="#about" class="hover:text-cream transition-colors uppercase">Back to top</a>
+            <a href="#about" class="hover:text-amber-400 transition-colors">Back to top ↑</a>
         </div>
     </footer>
 
-    <!-- Film Detail Modal (Vintage Cinema Slate) -->
+    <!-- Film Detail Modal -->
     <div id="film-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
-        <div class="relative w-full max-w-2xl border border-cream/35 bg-[#181615] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <button id="close-modal-btn" type="button" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 border border-cream/40 text-cream font-mono text-sm hover:bg-cream hover:text-charcoal transition-colors cursor-pointer">
-                ✕
+        <div class="relative w-full max-w-2xl border border-[#F5EFE6]/25 bg-[#181412] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button id="close-modal-btn" aria-label="Close modal" class="absolute top-5 right-5 p-2 text-[#EAE3D9]/60 hover:text-[#F5EFE6] hover:bg-white/10 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
             </button>
 
-            <div id="modal-badges" class="flex flex-wrap items-center gap-2 mb-4"></div>
-            <h3 id="modal-title" class="font-display text-3xl sm:text-4xl text-cream uppercase tracking-wide mb-4 pr-10"></h3>
-            <p id="modal-description" class="text-sm sm:text-base text-cream/80 leading-relaxed mb-6"></p>
+            <div id="modal-badges" class="flex flex-wrap items-center gap-2 mb-3"></div>
+            <h3 id="modal-title" class="font-display text-3xl uppercase tracking-wide font-bold text-[#F5EFE6] mb-4 pr-8"></h3>
+            <p id="modal-description" class="text-sm sm:text-base text-[#EAE3D9]/85 leading-relaxed mb-6"></p>
 
-            <div id="modal-credits-wrap" class="border-t border-cream/15 pt-4 mb-6">
-                <p class="font-mono text-xs uppercase tracking-[0.2em] text-amberleak mb-2">Credits</p>
-                <ul id="modal-credits" class="space-y-1.5 text-sm text-cream/80"></ul>
+            <div id="modal-credits-wrap" class="mb-6 border-t border-[#F5EFE6]/10 pt-5">
+                <p class="text-xs font-mono uppercase tracking-[0.2em] text-amber-500 mb-2">Credits</p>
+                <ul id="modal-credits" class="space-y-1 text-sm text-[#EAE3D9]/80"></ul>
             </div>
 
             <div id="modal-links" class="flex flex-wrap gap-3"></div>
@@ -628,39 +499,42 @@
             worksGrid.innerHTML = items.map(item => `
                 <article
                     onclick="openFilmModal('${item.id}')"
-                    class="film-card group cursor-pointer flex flex-col justify-between h-full"
+                    class="card-vintage group cursor-pointer overflow-hidden flex flex-col justify-between h-full"
                 >
                     <div>
-                        <div class="relative w-full h-48 overflow-hidden bg-[#121110] border-b border-cream/15 flex items-center justify-center">
+                        <div class="relative w-full h-52 bg-[#141110] border-b border-[#F5EFE6]/10 overflow-hidden flex items-center justify-center">
                             <img
                                 src="${item.poster}"
                                 alt="${item.title}"
-                                class="poster-img w-full h-full object-cover"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                             />
-                            <div class="hidden absolute inset-0 flex-col items-center justify-center p-5 text-center bg-gradient-to-br from-[#231f1c] via-[#171514] to-[#2a191a]">
-                                <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-amberleak mb-1">${item.categoryLabel}</span>
-                                <span class="font-display text-2xl uppercase tracking-wider text-cream/90">${item.title}</span>
+                            <div class="hidden absolute inset-0 flex-col items-center justify-center px-4 text-center bg-gradient-to-br from-[#231B17] via-[#171311] to-[#3A1618]">
+                                <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-amber-500 mb-1.5">${item.categoryLabel}</span>
+                                <span class="font-display text-2xl font-bold uppercase tracking-wide text-[#F5EFE6]">${item.title}</span>
                             </div>
                         </div>
                         <div class="p-6">
                             <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.14em] border border-amberleak/45 bg-amberleak/10 text-cream">
+                                <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-amber-500">
                                     ${item.categoryLabel}
                                 </span>
-                                <span class="text-[11px] font-mono text-cream/55 uppercase">${item.language}</span>
+                                <span class="text-xs font-mono text-[#EAE3D9]/50">${item.language}</span>
                             </div>
-                            <h3 class="font-heading text-xl uppercase tracking-wider text-cream group-hover:text-white transition-colors mb-2">
+                            <h3 class="font-display text-2xl uppercase tracking-wide text-[#F5EFE6] group-hover:text-amber-400 transition-colors mb-2">
                                 ${item.title}
                             </h3>
-                            <p class="text-sm text-cream/70 leading-relaxed line-clamp-3">
+                            <p class="text-sm text-[#EAE3D9]/70 leading-relaxed line-clamp-3">
                                 ${item.description}
                             </p>
                         </div>
                     </div>
                     <div class="px-6 pb-6">
-                        <span class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-amberleak group-hover:text-cream transition-colors">
-                            View Details &amp; Watch →
+                        <span class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.15em] text-amber-400 group-hover:text-amber-300">
+                            View Details & Watch
+                            <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                            </svg>
                         </span>
                     </div>
                 </article>
@@ -672,21 +546,21 @@
             if (!item) return;
 
             document.getElementById('modal-badges').innerHTML = `
-                <span class="px-3 py-1 text-[11px] font-mono uppercase tracking-[0.14em] bg-cream text-charcoal">${item.categoryLabel}</span>
-                <span class="px-3 py-1 text-[11px] font-mono uppercase tracking-[0.14em] border border-cream/30 text-cream">${item.language}</span>
+                <span class="px-3 py-1 text-[11px] font-mono uppercase tracking-wider border border-amber-500/40 bg-amber-500/10 text-amber-400">${item.categoryLabel}</span>
+                <span class="px-3 py-1 text-[11px] font-mono uppercase tracking-wider border border-[#F5EFE6]/20 text-[#EAE3D9]/80">${item.language}</span>
             `;
             document.getElementById('modal-title').textContent = item.title;
             document.getElementById('modal-description').textContent = item.description;
-            document.getElementById('modal-credits').innerHTML = item.credits.map(c => `<li>— ${c}</li>`).join('');
+            document.getElementById('modal-credits').innerHTML = item.credits.map(c => `<li>${c}</li>`).join('');
 
             const activeLinks = item.links.filter(l => l.url && l.url.trim() !== '');
             document.getElementById('modal-links').innerHTML = activeLinks.length
                 ? activeLinks.map(l => `
-                    <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="btn-cream inline-flex items-center gap-2 px-5 py-2.5 font-heading text-xs sm:text-sm uppercase font-semibold">
+                    <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F5EFE6] text-[#141110] font-mono text-xs font-semibold uppercase tracking-[0.15em] hover:bg-amber-400 transition-colors">
                         ${l.label}
                     </a>
                 `).join('')
-                : `<span class="text-xs font-mono text-cream/55">Add video links in filmData to enable watch buttons.</span>`;
+                : `<span class="text-xs font-mono text-[#EAE3D9]/50">Add video links in filmData to enable watch buttons.</span>`;
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
